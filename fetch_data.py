@@ -5,6 +5,8 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 
+from aqi import us_aqi
+
 load_dotenv()
 OW_KEY = os.getenv("OPENWEATHER_API_KEY")
 AQICN_TOKEN = os.getenv("AQICN_TOKEN")
@@ -59,6 +61,7 @@ def fetch_current():
         "pm10": air["list"][0]["components"]["pm10"],
         "ow_aqi_1to5": air["list"][0]["main"]["aqi"],
         "aqicn_aqi": aqicn_aqi,
+        "us_aqi": us_aqi(air["list"][0]["components"]["pm2_5"], air["list"][0]["components"]["pm10"]),
     }
     return pd.DataFrame([row])
 
